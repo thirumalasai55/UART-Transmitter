@@ -3,7 +3,8 @@
 A synthesizable Verilog HDL UART TX module and baud-rate generator designed for FPGA-to-PC serial communication.
 
 ## Frame format (8N1)
-![UART 8N1 Frame and Module Ports](docs/uart_frame_and_ports.png)
+<img width="1070" height="840" alt="uart_frame_and_ports - Copy" src="https://github.com/user-attachments/assets/e3b78efe-1101-4099-bf1d-fb399c44d0d9" />
+
 Standard 8N1 framing sends **1 start bit**, **8 data bits (LSB first, D0 to D7)**, and **1 stop bit**, returning to the idle high state.
 
 ```text
