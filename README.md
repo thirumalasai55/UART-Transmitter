@@ -77,3 +77,18 @@ Asynchronous UART has no shared clock wire, so the receiver relies on the fallin
 | `tx_data` | input | 8 | — | Byte to transmit (LSB shifted out first) |
 | `tx` | output | 1 | Idle `1` | Serial output pin to USB-UART bridge |
 | `tx_busy` | output | 1 | High while active | Deasserted once stop bit completes |
+
+## Repository layout
+
+- `baud_gen.v` — Parameterized clock divider generating a 1-cycle `tick` strobe
+- `baud_gen_tb.v` — Self-checking testbench verifying reset behavior and tick spacing
+- `uart_tx.v` — 8N1 serial transmitter (in progress / next)
+
+## Simulation & EDA Playground
+
+- **Live waveform / run:** [EDA Playground — baud_gen](<https://www.edaplayground.com/x/QvaL>)
+- **Verified run (`iverilog -Wall -g2012`):** `PASS: observed 2 ticks with exact period 434 cycles` (`baud_gen_tb.vcd`)
+
+```bash
+iverilog -g2012 -Wall -o baud_gen_tb.vvp baud_gen.v baud_gen_tb.v
+vvp baud_gen_tb.vvp
